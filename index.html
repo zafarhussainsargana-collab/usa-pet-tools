@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USA Pet Tools - Dog Age, Cat Age, Dog Food, Cat Food, Pregnancy & Weight Calculator</title>
+<meta name="description" content="Free USA Pet Tools - Dog Age, Cat Age, Dog Food, Cat Food, Dog Pregnancy, Dog Weight Calculator.">
+<style>
+body{font-family:Arial;text-align:center;background:#fff8e1;padding:12px;margin:0}
+.box{background:white;padding:18px;border-radius:15px;max-width:450px;margin:10px auto;box-shadow:0 0 10px #ccc}
+input,select,button{width:100%;padding:12px;margin:8px 0;font-size:17px;border-radius:10px;box-sizing:border-box}
+button{background:#ff6b00;color:white;border:none;font-weight:bold;cursor:pointer}
+h1{color:#ff6b00;font-size:28px;margin:5px}
+.tab{padding:11px;background:#eee;border-radius:10px;margin:5px 0;cursor:pointer;font-weight:bold}
+.active{background:#ff6b00;color:white}
+.article,.footer{font-size:14px;color:#444;max-width:450px;margin:15px auto;background:white;padding:18px;border-radius:15px;text-align:left;line-height:1.6;box-shadow:0 0 10px #ddd}
+.footer{text-align:center}
+a{color:#ff6b00}
+.res{color:#1a7a00;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🐶 USA Pet Tools</h1>
+<p>Free Pet Calculators - No Sign Up!</p>
+<div class="box">
+<div class="tab active" onclick="show('dog',this)">🐶 Dog Age Calculator</div>
+<div class="tab" onclick="show('cat',this)">🐱 Cat Age Calculator</div>
+<div class="tab" onclick="show('food',this)">🍖 Dog Food Calculator</div>
+<div class="tab" onclick="show('cfood',this)">🐱 Cat Food Calculator</div>
+<div class="tab" onclick="show('preg',this)">🐶 Dog Pregnancy Calculator</div>
+<div class="tab" onclick="show('weight',this)">⚖️ Dog Ideal Weight Calculator</div>
+
+<div id="dog"><h2>Dog Age Calculator</h2>
+<input id="dname" placeholder="Dog Name e.g. Tommy">
+<input id="dage" type="number" placeholder="Dog Age Years e.g. 3">
+<select id="dsize"><option value="18">Small Dog</option><option value="18">Medium Dog</option><option value="20">Large Dog</option></select>
+<button onclick="dogCalc()">Calculate Human Age</button><h2 class="res" id="dresult"></h2></div>
+
+<div id="cat" style="display:none"><h2>Cat Age Calculator</h2>
+<input id="cname" placeholder="Cat Name e.g. Kitty">
+<input id="cage" type="number" placeholder="Cat Age Years e.g. 2">
+<button onclick="catCalc()">Calculate Human Age</button><h2 class="res" id="cresult"></h2></div>
+
+<div id="food" style="display:none"><h2>Dog Food Calculator</h2>
+<input id="w" type="number" placeholder="Dog Weight in KG e.g. 20">
+<select id="act"><option value="1.6">Normal Activity</option><option value="2">Very Active</option><option value="1.2">Less Active / Old Dog</option></select>
+<button onclick="foodCalc()">Calculate Daily Food</button><h2 class="res" id="fresult"></h2></div>
+
+<div id="cfood" style="display:none"><h2>Cat Food Calculator</h2>
+<input id="cw" type="number" placeholder="Cat Weight in KG e.g. 4">
+<select id="cact"><option value="1.2">Normal Cat</option><option value="1.4">Very Active Cat</option><option value="1">Less Active / Old Cat</option></select>
+<button onclick="cfoodCalc()">Calculate Daily Food</button><h2 class="res" id="cfresult"></h2></div>
+
+<div id="preg" style="display:none"><h2>Dog Pregnancy Calculator</h2>
+<input id="pdate" type="date">
+<button onclick="pregCalc()">Calculate Delivery Date</button><h2 class="res" id="presult"></h2><p>Dog pregnancy is normally 58 to 68 days, average 63 days.</p></div>
+
+<div id="weight" style="display:none"><h2>Dog Ideal Weight Calculator</h2>
+<input id="ww" type="number" placeholder="Current Weight in KG e.g. 25">
+<select id="breed"><option value="10">Small Breed - Ideal 8-12 KG</option><option value="20">Medium Breed - Ideal 18-25 KG</option><option value="32">Large Breed - Ideal 28-38 KG</option></select>
+<button onclick="weightCalc()">Check Weight</button><h2 class="res" id="wresult"></h2></div>
+<p>Your pet is healthy! Give love & good food.</p>
+</div>
+
+<div class="article"><h2>How Old Is My Dog In Human Years?</h2>
+<p>Many people think 1 dog year = 7 human years, but this is not correct. Small dogs live longer than large dogs. A 1 year old dog is already about 15 years old in human age. A 2 year old dog is about 24 years old. After that, each year adds about 4 to 5 human years. Use our free Dog Age Calculator above to know the exact human age of your dog.</p>
+<h2>How Much Food Should I Feed My Dog?</h2>
+<p>A healthy adult dog needs food according to its weight and activity. A normal dog needs about 1.6 times its resting energy. A very active dog needs more food and an old dog needs less food. Never overfeed your dog. Use our Dog Food Calculator above to find the exact grams per day. Always give fresh water with food.</p></div>
+
+<div class="footer">
+<h3>About Us</h3><p>USA Pet Tools is made for pet lovers in USA. We provide free, simple and accurate pet calculators.</p>
+<h3>Privacy Policy</h3><p>We respect your privacy. This website provides free calculators. We do not collect your name, email or personal data. We may use Google AdSense to show ads.</p>
+<h3>Contact Us</h3><p>Email: usapettools@gmail.com</p>
+<p>© 2026 USA Pet Tools. All Rights Reserved.</p>
+</div>
+<script>
+function show(id,el){['dog','cat','food','cfood','preg','weight'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
+function dogCalc(){let a=document.getElementById('dage').value;let s=document.getElementById('dsize').value;let n=document.getElementById('dname').value||'Your Dog';if(!a){document.getElementById('dresult').innerText='Please enter age!';return;}let h=16+(a-1)*s/4;document.getElementById('dresult').innerText=n+' is '+Math.round(h)+' years old in human age!';}
+function catCalc(){let a=Number(document.getElementById('cage').value);let n=document.getElementById('cname').value||'Your Cat';if(!a){document.getElementById('cresult').innerText='Please enter age!';return;}let h=0;if(a==1)h=15;else if(a==2)h=24;else h=24+(a-2)*4;document.getElementById('cresult').innerText=n+' is '+h+' years old in human age!';}
+function foodCalc(){let w=Number(document.getElementById('w').value);let a=Number(document.getElementById('act').value);if(!w){document.getElementById('fresult').innerText='Please enter weight!';return;}let cal=Math.round(70*Math.pow(w,0.75)*a);let grams=Math.round(cal/3.5);document.getElementById('fresult').innerText='Give '+grams+' grams food per day ('+cal+' calories)';}
+function cfoodCalc(){let w=Number(document.getElementById('cw').value);let a=Number(document.getElementById('cact').value);if(!w){document.getElementById('cfresult').innerText='Please enter weight!';return;}let cal=Math.round(70*Math.pow(w,0.75)*a);let grams=Math.round(cal/3.8);document.getElementById('cfresult').innerText='Give '+grams+' grams food per day ('+cal+' calories)';}
+function pregCalc(){let d=document.getElementById('pdate').value;if(!d){document.getElementById('presult').innerText='Please select mating date!';return;}let dt=new Date(d);dt.setDate(dt.getDate()+63);document.getElementById('presult').innerText='Expected Delivery Date: '+dt.toDateString();}
+function weightCalc(){let w=Number(document.getElementById('ww').value);let ideal=Number(document.getElementById('breed').value);if(!w){document.getElementById('wresult').innerText='Please enter weight!';return;}let diff=w-ideal;if(diff>3)document.getElementById('wresult').innerText='Your dog is Overweight by '+Math.round(diff)+' KG. Give less food & more walk.';else if(diff<-3)document.getElementById('wresult').innerText='Your dog is Underweight by '+Math.round(Math.abs(diff))+' KG. Give more healthy food.';else document.getElementById('wresult').innerText='Perfect! Your dog weight is healthy.';}
+</script>
+</body>
+</html>
